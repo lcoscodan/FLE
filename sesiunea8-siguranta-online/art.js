@@ -160,3 +160,27 @@ exports.phoneChat = () => S("0 0 360 640", `
   <rect x="44" y="556" width="230" height="26" rx="13" fill="#FFFFFF"/>
   <circle cx="304" cy="569" r="14" fill="#2A9D8F"/>
 `);
+
+// Top-down family dinner table where everyone is on a phone
+exports.dinner = () => {
+  const seat = (x, y, rot, shirt) => `
+    <g transform="translate(${x} ${y}) rotate(${rot})">
+      <ellipse cx="0" cy="0" rx="70" ry="44" fill="${shirt}"/>
+      <circle cx="0" cy="-8" r="30" fill="#5B4636"/>
+      <rect x="-16" y="-92" width="32" height="54" rx="7" fill="#17324D"/>
+      <rect x="-11" y="-86" width="22" height="40" rx="3" fill="#8FD3E8"/>
+      <path d="M-36 -20 Q-30 -70 -14 -70" stroke="${shirt}" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M36 -20 Q30 -70 14 -70" stroke="${shirt}" stroke-width="16" fill="none" stroke-linecap="round"/>
+    </g>`;
+  const plate = (x, y) => `<circle cx="${x}" cy="${y}" r="42" fill="#FFFFFF" stroke="#E1D6C6" stroke-width="4"/><circle cx="${x}" cy="${y}" r="24" fill="#F4A261"/><circle cx="${x + 8}" cy="${y - 6}" r="9" fill="#43AA8B"/>`;
+  return S("0 0 900 520", `
+  <rect width="900" height="520" rx="30" fill="#F3E9DA"/>
+  <rect x="190" y="120" width="520" height="280" rx="40" fill="#B9835A"/>
+  <rect x="205" y="135" width="490" height="250" rx="32" fill="#C99567"/>
+  ${plate(320, 200)}${plate(580, 200)}${plate(450, 320)}
+  <ellipse cx="450" cy="200" rx="40" ry="26" fill="#E9C46A"/>
+  <rect x="380" y="230" width="140" height="10" rx="5" fill="#E76F51" opacity="0.6"/>
+  ${seat(320, 72, 180, "#2A9D8F")}${seat(580, 72, 180, "#E76F51")}${seat(450, 455, 0, "#8A6FDF")}
+  <g fill="#8FD3E8" opacity="0.5"><circle cx="320" cy="135" r="30"/><circle cx="580" cy="135" r="30"/><circle cx="450" cy="380" r="30"/></g>
+`);
+};
